@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=rscam
+Comment=Camera profissional
+Exec=rscam
+Icon=rscam
+Terminal=false
+Categories=Graphics;Photography;

@@ -15,7 +15,7 @@ const ITENS: [(&str, &[&str]); 12] = [
 
 #[derive(Default)]
 pub struct Extras {
-    aberto: bool, v: [usize; 12], rolagem: usize, dedo: Option<(usize, usize, bool)>, rastro: Option<Vec<u8>>, pub perfil: Option<[usize; 6]>, pub toque: Option<(usize, usize, Instant)>,
+    aberto: bool, v: [usize; 12], total: usize, rolagem: usize, dedo: Option<(usize, usize, bool)>, rastro: Option<Vec<u8>>, pub perfil: Option<[usize; 6]>, pub toque: Option<(usize, usize, Instant)>,
     repete: Option<Instant>, brk: Option<(usize, Instant)>, qr: String, n: u32, pico: f32,
     lote: Option<Vec<String>>, fusao: Option<std::thread::JoinHandle<()>>,
 }
