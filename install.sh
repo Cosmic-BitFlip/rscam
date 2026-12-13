@@ -7,3 +7,4 @@ F=$(find ~/.termux ~/.local/share/fonts "$PREFIX/share/fonts" -iname '*nerd*.ttf
 cp "${F:-$HOME/.termux/font.ttf}" "$PREFIX/share/rscam.ttf" || echo "instale uma Nerd Font para os icones"
 install -Dm644 rscam.png "$HOME/.local/share/icons/hicolor/128x128/apps/rscam.png"
 install -Dm644 rscam.desktop "$HOME/.local/share/applications/rscam.desktop"
+sed -i "s|^Icon=.*|Icon=$HOME/.local/share/icons/hicolor/128x128/apps/rscam.png|" "$HOME/.local/share/applications/rscam.desktop"

@@ -49,7 +49,7 @@ pub fn mostrar<C: Connection>(conn: &C, win: u32, gc: u32, depth: u8, w: &mut u1
         let (topo, area) = (hu / 10, hu * 3 / 4);
         let video = arqs.get(i).is_some_and(|p| p.extension().is_some_and(|e| e == "mp4"));
         let cy = topo + area + (hu - topo - area) / 2;
-        let (r, px) = (((hu - topo - area) / 3).min(wu / 12), hu as f32 / 32.0);
+        let (r, px) = (((hu - topo - area) / 3).min(wu / 12), (hu as f32 / 32.0).min(wu as f32 / 24.0));
         if mudou {
             tela = get().fundo.iter().copied().chain([0]).cycle().take(wu * hu * 4).collect();
             if let Some(p) = arqs.get(i) {

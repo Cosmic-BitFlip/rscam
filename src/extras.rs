@@ -147,7 +147,7 @@ impl Extras {
 
     pub fn desenhar(&mut self, tela: &mut [u8], w: usize, h: usize, fonte: &[fontdue::Font; 2], [ox, oy, pw, ph]: [usize; 4]) {
         let c = config::get();
-        let (lin, px) = (h / 14, h as f32 / 32.0);
+        let (lin, px) = (h / 14, (h as f32 / 32.0).min(w as f32 / 24.0));
         let luz = |t: &[u8], x: usize, y: usize| t[(y * w + x) * 4 + 1] as i32;
         let (mut hist, mut nitidez) = ([0u32; 64], 0u64);
         for y in oy..oy + ph.saturating_sub(1) {

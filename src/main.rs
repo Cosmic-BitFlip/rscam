@@ -507,12 +507,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         ex.desenhar(&mut tela, wu, hu, &fonte, [ox, oy, pw, ph]);
         // botoes: trocar (azul), foto (branco), sair (vermelho)
-        let (cy, r) = (area + (hu - area) / 2, ((hu - area) / 3).min(wu / 8));
+        let (cy, r) = (area + (hu - area) / 2, ((hu - area) / 3).min(wu / 12));
         disco(&mut tela, wu, hu, wu / 6, cy, r * 2 / 3, conf.botao);
         disco(&mut tela, wu, hu, wu / 2, cy, r, if flash > 0 { conf.destaque } else { conf.texto });
         disco(&mut tela, wu, hu, wu * 5 / 6, cy, r * 2 / 3, conf.perigo);
         flash = (flash as i32 - 1).max(0);
-        let (lin, px) = (hu / 14, hu as f32 / 32.0);
+        let (lin, px) = (hu / 14, (hu as f32 / 32.0).min(wu as f32 / 24.0));
         let (branco, amarelo) = (conf.texto, conf.destaque);
         if grade {
             for t in 1..3 {
@@ -532,7 +532,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 texto(&mut tela, wu, hu, &fonte, "\u{f04d}", wu * 33 / 100, cy, px * 1.5, vermelho);
                 texto(&mut tela, wu, hu, &fonte, &format!("{:02}:{:02}", s / 60, s % 60), wu / 2, lin * 3 / 2, px, vermelho);
             }
-            None => texto(&mut tela, wu, hu, &fonte, "\u{f03d}", wu * 33 / 100, cy, px * 1.5, vermelho),
+            None => texto(&mut tela, wu, hu, &fonte, "\u{f03d}", wu * 33 / 100, cy, px * 1.2, vermelho),
         }
         texto(&mut tela, wu, hu, &fonte, "\u{f186}", wu / 12, lin * 3 / 2, px, if noite { amarelo } else { branco });
         if restam > 0 { texto(&mut tela, wu, hu, &fonte, &format!("segure firme {restam}"), wu / 2, area / 2, px * 1.5, amarelo); }
